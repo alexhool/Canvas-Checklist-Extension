@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Checklist for Canvas",
-  "description": "A better to-do list sidebar for Canvas, Blackboard, and D2L Brightspace.",
+  "description": "A better to-do list sidebar for Canvas.",
   "version": "1.4.0",
   "icons": {
     "128": "icon-128.png"

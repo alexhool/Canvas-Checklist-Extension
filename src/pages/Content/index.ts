@@ -3,14 +3,6 @@ import {
   isGradescope,
   GradescopeEntrypoint,
 } from './modules/plugins/gradescope';
-import {
-  BlackboardEntrypoint,
-  isBlackboard,
-} from './modules/plugins/blackboard';
-import {
-  BrightspaceEntrypoint,
-  isBrightspace,
-} from './modules/plugins/brightspace';
 
 /* 
 
@@ -31,12 +23,4 @@ if (CanvasLMSConfig.isActive) {
   console.log('Checklist for Canvas: Gradescope detected');
 
   GradescopeEntrypoint();
-} else if (isBlackboard) {
-  console.log('Checklist for Canvas: Blackboard detected');
-
-  BlackboardEntrypoint();
-} else if (isBrightspace) {
-  console.log('Checklist for Canvas: Brightspace detected');
-
-  BrightspaceEntrypoint();
 }

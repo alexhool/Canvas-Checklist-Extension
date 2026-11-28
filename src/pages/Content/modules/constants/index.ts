@@ -19,12 +19,3 @@ export const SUPPORT_URL = REPO_URL + '/issues';
 export const CUSTOM_TASK_HEADER = 'Created using Checklist for Canvas';
 // Custom tasks made by Tasks for Canvas
 export const LEGACY_CUSTOM_TASK_HEADER = 'Created using Tasks for Canvas';
-
-// for platforms that don't have dashboard colors by default
-export const DEFAULT_DASHBOARD_COLORS = [
-  '#4989F4',
-  '#DC4B3F',
-  '#7E57C2',
-  '#1AA260',
-  '#FFB300',
-];

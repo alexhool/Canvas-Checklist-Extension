@@ -48,8 +48,7 @@ function TaskContainer({
 }: TaskContainerProps): JSX.Element {
   const courseStore = useNewCourseStore(
     courseData,
-    lms.dashCourses(courseData),
-    lms.storageKey
+    lms.dashCourses(courseData)
   );
   const courseList = Object.keys(courseStore.state);
   /* IMPORTANT
