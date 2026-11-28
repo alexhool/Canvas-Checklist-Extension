@@ -13,8 +13,6 @@ import { MissingAssignment } from '../../../types/assignment';
 import onCoursePageCanvas from '../utils/onCoursePage';
 import dashCoursesCanvas from '../utils/dashCourses';
 
-// export type MissingAssignment = ArrayElement<typeof MissingAssignmentsSample>;
-
 async function getMissingAssignmentsRequest(
   allPages = true
 ): Promise<MissingAssignment[]> {

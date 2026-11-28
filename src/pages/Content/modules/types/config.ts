@@ -48,7 +48,6 @@ export interface UseCoursesHookInterface {
   isSuccess: boolean;
 }
 
-// TODO: move in other UI icons (i.e. check button) into this interface
 export type IconSet = {
   assignments: Record<AssignmentType | 'ungraded', JSX.Element>;
 };

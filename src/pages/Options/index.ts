@@ -227,7 +227,6 @@ function setCheckbox(key: string, checked: boolean) {
   else document.getElementById(key)?.classList.remove('checked');
 }
 
-// let selectedColor = '';
 document
   .getElementById('color-choice')
   ?.addEventListener('input', (ev: Event) => {
@@ -251,7 +250,6 @@ function debounce(func: (...args: string[]) => void, timeout = 300) {
 
 const setThemeColor = debounce((color?: string) => {
   const colorChoice = document.getElementById('color-choice');
-  // const check = document.getElementById('custom-theme-color');
   if (color) {
     if (colorChoice) (colorChoice as HTMLInputElement).value = color;
     chrome.storage.sync.set({

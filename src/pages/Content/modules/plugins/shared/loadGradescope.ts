@@ -42,7 +42,7 @@ function convertToAssignment(
     due_at: task.due_date,
     course_id: canvasCourse,
     submitted: task.status !== 'No Submission',
-    graded: !!parsedScore, // TODO
+    graded: !!parsedScore,
     points_possible: parsedScore ? parsedScore[1] : 0,
     score: parsedScore ? parsedScore[0] : 0,
   };
