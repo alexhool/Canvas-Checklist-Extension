@@ -2,10 +2,7 @@ import { FinalAssignment } from '../../../types';
 import { groupByDateHeadings, groupByStatusHeadings } from './groupByHeadings';
 
 export type TaskTypeTab =
-  | 'Unfinished'
-  | 'Completed'
-  | 'Announcements'
-  | 'NeedsGrading';
+  'Unfinished' | 'Completed' | 'Announcements' | 'NeedsGrading';
 
 export default function groupHeadings(
   currentTab: TaskTypeTab,

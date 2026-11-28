@@ -67,8 +67,8 @@ export default function ArrowButton({
                 ? 'var(--tfc-dark-mode-text-primary)'
                 : 'rgb(125, 134, 141)'
               : dark
-              ? 'var(--tfc-dark-mode-text-secondary)'
-              : 'var(--ic-brand-font-color-dark)'
+                ? 'var(--tfc-dark-mode-text-secondary)'
+                : 'var(--ic-brand-font-color-dark)'
           }
         />
       </svg>

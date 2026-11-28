@@ -63,9 +63,12 @@ function ContentLoader({
       console.log('Checklist for Canvas: ' + loadTime / 1000 + 's load');
       // optional delay if loaded too fast
       if (loadTime < MIN_LOAD_TIME) {
-        const to = setTimeout(() => {
-          loadedCallback();
-        }, Math.max(20, MIN_LOAD_TIME - loadTime));
+        const to = setTimeout(
+          () => {
+            loadedCallback();
+          },
+          Math.max(20, MIN_LOAD_TIME - loadTime)
+        );
         return () => {
           clearTimeout(to);
         };

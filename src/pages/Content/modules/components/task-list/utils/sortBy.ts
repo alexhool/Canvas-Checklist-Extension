@@ -60,6 +60,6 @@ export function sortByTab(
   return currentTab === 'Completed'
     ? sortByGraded(assignments)
     : currentTab === 'Announcements'
-    ? sortByRead(assignments)
-    : sortByDate(assignments);
+      ? sortByRead(assignments)
+      : sortByDate(assignments);
 }

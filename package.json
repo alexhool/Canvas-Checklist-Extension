@@ -15,7 +15,8 @@
   "scripts": {
     "build": "node utils/build.js",
     "zip": "cd build; zip -r ../build.zip * -x \"build/.*\" -x \"build/__MACOSX\"",
-    "prettier": "prettier --write 'src/**/*.{js,jsx,ts,tsx,css,html}'",
+    "prettier": "prettier --write \"src/**/*.{js,jsx,ts,tsx,css,html}\"",
+    "prettier:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx,css,html}\"",
     "lint": "eslint src",
     "typecheck": "tsc --noEmit",
     "test": "jest"
@@ -65,7 +66,7 @@
     "html-webpack-plugin": "^5.0.0-alpha.7",
     "jest": "^29.7.0",
     "jest-environment-jsdom": "^29.7.0",
-    "prettier": "^2.1.2",
+    "prettier": "^3.10.1",
     "sinon-chrome": "^3.0.1",
     "source-map-loader": "^1.1.2",
     "style-loader": "^2.0.0",

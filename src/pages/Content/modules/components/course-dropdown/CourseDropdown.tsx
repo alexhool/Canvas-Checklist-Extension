@@ -115,13 +115,13 @@ export default function CourseDropdown({
   const name = selectedId
     ? selectedChoice.name
     : defaultOption
-    ? defaultOption
-    : 'All Courses';
+      ? defaultOption
+      : 'All Courses';
   const color = selectedId
     ? selectedChoice.color
     : darkMode
-    ? 'var(--tfc-dark-mode-text-primary)'
-    : 'var(--ic-brand-font-color-dark)';
+      ? 'var(--tfc-dark-mode-text-primary)'
+      : 'var(--ic-brand-font-color-dark)';
 
   function toggleMenu() {
     setMenuVisible(!menuVisible);

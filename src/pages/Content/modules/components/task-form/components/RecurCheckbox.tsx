@@ -21,8 +21,8 @@ const Checkbox = styled.div<CheckProps>`
     props.checked
       ? props.color
       : props.dark
-      ? 'var(--tfc-dark-mode-bg-secondary)'
-      : '#dddddd'};
+        ? 'var(--tfc-dark-mode-bg-secondary)'
+        : '#dddddd'};
   transition: all 0.15s;
 
   &:hover {
