@@ -59,27 +59,3 @@ export async function applyCustomOverrides(
     };
   });
 }
-
-/* Mark an assignment either complete or incomplete via planner overrides.*/
-function markCustomAssignment(
-  complete: AssignmentStatus,
-  assignment: FinalAssignment,
-  key: string
-): FinalAssignment {
-  if (complete === AssignmentStatus.SEEN) return assignment; // shouldn't happen, just needed to make TS happy
-  const retAssignment = { ...assignment };
-  if (complete === AssignmentStatus.COMPLETE) {
-    retAssignment.marked_complete = true;
-  } else if (complete === AssignmentStatus.UNFINISHED) {
-    retAssignment.marked_complete = false;
-    retAssignment.submitted = false;
-    retAssignment.graded = false;
-  }
-  setCustomOverride(assignment.id, assignment.course_id, key, complete);
-  return retAssignment;
-}
-
-export const makeMarkAssignment =
-  (platformKey: string) =>
-  (complete: AssignmentStatus, assignment: FinalAssignment) =>
-    markCustomAssignment(complete, assignment, platformKey);

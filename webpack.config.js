@@ -9,11 +9,6 @@ var webpack = require('webpack'),
   HtmlWebpackPlugin = require('html-webpack-plugin'),
   TerserPlugin = require('terser-webpack-plugin');
 
-const BROWSER_MANIFEST = {
-  chrome: 'src/manifest-chrome.json',
-  firefox: 'src/manifest-firefox.json',
-};
-
 const ASSET_PATH = process.env.ASSET_PATH || '/';
 
 var alias = {
@@ -40,19 +35,11 @@ if (fileSystem.existsSync(secretsPath)) {
   alias['secrets'] = secretsPath;
 }
 
-var options = (args) => {
-  const BROWSER_ENV = args.browser || 'chrome';
+var options = () => {
   let opts = {
     mode: process.env.NODE_ENV || 'development',
     entry: {
       options: path.join(__dirname, 'src', 'pages', 'Options', 'index.ts'),
-      background: path.join(
-        __dirname,
-        'src',
-        'pages',
-        'Background',
-        'index.ts'
-      ),
       contentScript: path.join(
         __dirname,
         'src',
@@ -62,7 +49,7 @@ var options = (args) => {
       ),
     },
     chromeExtensionBoilerplate: {
-      notHotReload: ['background', 'contentScript'],
+      notHotReload: ['contentScript'],
     },
     output: {
       path: path.resolve(__dirname, 'build'),
@@ -130,7 +117,7 @@ var options = (args) => {
       new CopyWebpackPlugin({
         patterns: [
           {
-            from: BROWSER_MANIFEST[BROWSER_ENV],
+            from: 'src/manifest.json',
             to: path.join(__dirname, 'build', 'manifest.json'),
             force: true,
             transform: function (content) {

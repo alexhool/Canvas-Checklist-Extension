@@ -20,6 +20,6 @@ export default function runApp(
     container
   );
   console.log(
-    'Tasks for Canvas: Check out the repo! https://github.com/jtcheng26/canvas-task-extension'
+    'Checklist for Canvas: Check out the repo! https://github.com/alexhool/Canvas-Checklist-Extension'
   );
 }

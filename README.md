@@ -1,61 +1,38 @@
-# Tasks Browser Extension for Canvas Instructure
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/R6R8FV70G)
+# Checklist for Canvas
 
-Ever had trouble finding your weekly assignments? Wish you had a nice progress bar to motivate you to complete everything?
+Chrome extension that adds a to-do sidebar with course progress rings to the Canvas dashboard
 
-No? Well either way, the **Tasks Browser Extension for Canvas** is here to help!
+Fork of [Tasks for Canvas](https://github.com/UseBetterCanvas/canvas-task-extension) by Jeffrey Cheng
 
-## Download
-[![Download for Chrome](https://img.shields.io/badge/Download_for-Chrome-4c8bf5?style=for-the-badge&logo=Googlechrome)](https://chrome.google.com/webstore/detail/tasks-for-canvas/kabafodfnabokkkddjbnkgbcbmipdlmb)
-[![Download for Firefox](https://img.shields.io/badge/Download_for-Firefox-ff9400?style=for-the-badge&logo=Firefoxbrowser&logoColor=White)](https://addons.mozilla.org/en-US/firefox/addon/tasks-for-canvas)<br>
-Edge, Opera, and Vivaldi are compatible with the Chrome version.
-## Features
+## Install
 
-### Stay on Track
+1. Build it with [Node.js](https://nodejs.org/) 16 or newer:
 
-Colorful task items ensure that you'll never miss an assignment again.
+   ```
+   npm install
+   npm run build
+   ```
 
-![](screenshots/Screenshot1.png)
+2. Turn on Developer mode in `chrome://extensions`
+3. Click Load unpacked and select the `build` folder
 
-### Track Your Progress
+## Setup
 
-Visual progress bars for each of your courses show how far you are in completing your assignments this week.
+1. Reload the Canvas Dashboard
+2. Open settings from the sidebar's gear or the extension's popup
 
-![](screenshots/Screenshot2.png)
+## Notes
 
-### Make It Your Own
+- The sidebar shows on the Dashboard in Card View and Recent Activity
+- Ring colors follow the dashboard card colors
+- The chart only shows courses with assignments unless "Only show rings for courses with active assignments" is off
+- Dashboard courses are the starred ones in Courses → All Courses
+- Unfinished lists dashboard assignments that are unsubmitted and ungraded or graded 0
+- Custom tasks are saved in Canvas as planner notes
+- Gradescope assignments sync per course after clicking "Sync with Checklist for Canvas" on the course's Gradescope page, and update on each Gradescope visit
 
-Task items and progress bars correspond with your chosen dashboard colors and positions.
+## License
 
-![](screenshots/Screenshot3.png)
+MIT
 
-### Notes
-
-- The sidebar only works in Card View and Recent Activity.
-- Only courses that have assignments will appear in the chart.
-  - Alternatively, you can choose to show all dashboard courses in the options page.
-    - To change your dashboard courses, go to **Courses** in the left sidebar, go to **All Courses** and star the classes that you want on your dashboard.
-- The **Unfinished** assignments list will show all assignments from the dashboard courses that are both unsubmitted and ungraded or have a grade of 0.
-
-## Installing and Running for Development
-
-### Procedures:
-
-1. Check if your [Node.js](https://nodejs.org/) version is >= **10.13**.
-2. Clone this repository.
-3. Run `npm install` to install the dependencies.
-4. Run `npm start`
-5. If on Chrome: Load the extension following:
-   1. Access `chrome://extensions/`
-   2. Check `Developer mode`
-   3. Click on `Load unpacked extension`
-   4. Select the `build` folder.
-5. If on Firefox: Load the extension following:
-   1. Copy `canvas-task-extension-main/src/manifest-firefox.json` to `canvas-task-extension-main/build/manifest.json`
-   2. Access `about:debugging`
-   3. Click on `This Firefox`
-   4. Click `Load Temporary Add-on`
-   5. Select the `build` folder and click on `manifest.json`
-7. Happy hacking.
-
-Built with [Chrome Extension Boilerplate with React 17 and Webpack 5](https://github.com/lxieyang/chrome-extension-boilerplate-react.git)
+Built from [Chrome Extension Boilerplate with React 17 and Webpack 5](https://github.com/lxieyang/chrome-extension-boilerplate-react)

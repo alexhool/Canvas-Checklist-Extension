@@ -1,13 +1,13 @@
 # Architecture
 
-This document describes the high-level architecture of Tasks for Canvas.
+This document describes the high-level architecture of Checklist for Canvas.
 If you want to familiarize yourself with the code base, you are just in the right place!
 
 Template borrowed from [rust-analyzer](https://github.com/rust-lang/rust-analyzer/blob/d7c99931d05e3723d878bea5dc26766791fa4e69/docs/dev/architecture.md)
 
 ## Bird's Eye View
 
-On the highest level, Tasks for Canvas is a browser extension that runs primarily through a [content script](https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts) where code will run in the user's Canvas website, make [API requests](https://canvas.instructure.com/doc/api/live) on behalf of the user, and display that data in a more convenient to-do list UI.
+On the highest level, Checklist for Canvas is a browser extension that runs primarily through a [content script](https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts) where code will run in the user's Canvas website, make [API requests](https://canvas.instructure.com/doc/api/live) on behalf of the user, and display that data in a more convenient to-do list UI.
 
 More specifically, the extension:
 
@@ -64,8 +64,8 @@ Contains all code that detects Canvas and injects React into the DOM.
   Other utility functions used throughout the content script.
 
 
-### `src/manifest-[browser].json`
-Stores the browser extension manifest for Chrome and Firefox, respectively. Manifest v3 is used in Chrome, Firefox uses v2 but will be migrated to v3 in the future.
+### `src/manifest.json`
+Stores the browser extension manifest. Manifest v3 is used.
 
 ## Development Toolchain
 
