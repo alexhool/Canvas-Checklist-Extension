@@ -62,9 +62,24 @@ var options = () => {
           // look for .css or .scss files
           test: /\.(css)$/,
           // in the `src` directory
+          exclude: /react-day-picker/,
           use: [
             {
               loader: 'style-loader',
+            },
+            {
+              loader: 'css-loader',
+            },
+          ],
+        },
+        {
+          // Date picker styles, injected only while a picker is mounted
+          test: /\.(css)$/,
+          include: /react-day-picker/,
+          use: [
+            {
+              loader: 'style-loader',
+              options: { injectType: 'lazyStyleTag' },
             },
             {
               loader: 'css-loader',

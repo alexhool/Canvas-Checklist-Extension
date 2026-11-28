@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { DayPicker } from 'react-day-picker';
-import 'react-day-picker/dist/style.css';
+import dayPickerStyles from 'react-day-picker/dist/style.css';
 import styled from 'styled-components';
 import { THEME_COLOR, THEME_COLOR_LIGHT } from '../../../constants';
 import TextInput from './TextInput';
@@ -36,6 +36,15 @@ export default function DatePick({
   setSelected,
 }: Props): JSX.Element {
   const [pickerVisible, setPickerVisible] = useState(false);
+
+  // Styles only while a picker is mounted
+  useEffect(() => {
+    dayPickerStyles.use();
+    return () => {
+      dayPickerStyles.unuse();
+    };
+  }, []);
+
   function onSelect(date?: Date) {
     setPickerVisible(false);
     setSelected(date);
