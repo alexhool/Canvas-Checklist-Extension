@@ -3,13 +3,9 @@ process.env.BABEL_ENV = 'development';
 process.env.NODE_ENV = 'development';
 process.env.ASSET_PATH = '/';
 
-const BROWSER_ENV = process.argv[2];
-
 var WebpackDevServer = require('webpack-dev-server'),
   webpack = require('webpack'),
-  config = require('../webpack.config')({
-    browser: BROWSER_ENV,
-  }),
+  config = require('../webpack.config')(),
   env = require('./env'),
   path = require('path');
 

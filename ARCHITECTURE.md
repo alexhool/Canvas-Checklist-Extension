@@ -64,8 +64,8 @@ Contains all code that detects Canvas and injects React into the DOM.
   Other utility functions used throughout the content script.
 
 
-### `src/manifest-[browser].json`
-Stores the browser extension manifest for Chrome and Firefox, respectively. Manifest v3 is used in Chrome, Firefox uses v2 but will be migrated to v3 in the future.
+### `src/manifest.json`
+Stores the browser extension manifest. Manifest v3 is used.
 
 ## Development Toolchain
 
