@@ -18,7 +18,8 @@ import dashCoursesCanvas from '../utils/dashCourses';
 async function getMissingAssignmentsRequest(
   allPages = true
 ): Promise<MissingAssignment[]> {
-  const initialURL = `${baseURL()}/api/v1/users/self/missing_submissions?include=planner_overrides&filter=submittable,current_grading_period&per_page=1000`;
+  // Canvas only reads filter as an array
+  const initialURL = `${baseURL()}/api/v1/users/self/missing_submissions?include=planner_overrides&filter[]=submittable&filter[]=current_grading_period&per_page=1000`;
   return await getPaginatedRequest<MissingAssignment>(initialURL, allPages);
 }
 
