@@ -11,9 +11,7 @@ var webpack = require('webpack'),
 
 const ASSET_PATH = process.env.ASSET_PATH || '/';
 
-var alias = {
-  'react-dom': '@hot-loader/react-dom',
-};
+var alias = {};
 
 // load the secrets
 var secretsPath = path.join(__dirname, 'secrets.' + env.NODE_ENV + '.js');
@@ -47,9 +45,6 @@ var options = () => {
         'Content',
         'index.ts'
       ),
-    },
-    chromeExtensionBoilerplate: {
-      notHotReload: ['contentScript'],
     },
     output: {
       path: path.resolve(__dirname, 'build'),

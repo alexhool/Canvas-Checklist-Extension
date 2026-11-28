@@ -73,7 +73,7 @@ This sections talks about the tools used to build and test the extension.
 
 ### Code generation
 
-`utils/build.js`, `utils/webserver.js`, and `webpack.config.js` are used to build the extension and run the hot-reload dev server. These come from the [web extension template](https://github.com/lxieyang/chrome-extension-boilerplate-react) I used.  
+`utils/build.js` and `webpack.config.js` are used to build the extension. These come from the [web extension template](https://github.com/lxieyang/chrome-extension-boilerplate-react) I used.
   
 `env.js` contains global environment variables that can be accessed through `process.env`. `DEMO` can be set to True to show sample data in place of making actual API requests for testing purposes.
 

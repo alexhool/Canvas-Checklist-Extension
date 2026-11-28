@@ -6,8 +6,6 @@ process.env.ASSET_PATH = '/';
 var webpack = require('webpack');
 var config = require('../webpack.config')();
 
-delete config.chromeExtensionBoilerplate;
-
 config.mode = 'production';
 
 webpack(config, function (err, stats) {

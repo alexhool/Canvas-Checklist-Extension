@@ -15,7 +15,6 @@
   "scripts": {
     "build": "node utils/build.js",
     "zip": "cd build; zip -r ../build.zip * -x \"build/.*\" -x \"build/__MACOSX\"",
-    "start": "node utils/webserver.js",
     "prettier": "prettier --write 'src/**/*.{js,jsx,ts,tsx,css,html}'",
     "lint": "eslint src/**/*.ts src/**/*.tsx",
     "test": "jest",
@@ -40,7 +39,6 @@
   },
   "devDependencies": {
     "@babel/core": "^7.17.10",
-    "@hot-loader/react-dom": "^17.0.1",
     "@storybook/addon-actions": "^7.6.6",
     "@storybook/addon-console": "^2.0.0",
     "@storybook/addon-essentials": "^7.6.6",
@@ -88,8 +86,7 @@
     "ts-loader": "^8.0.7",
     "typescript": "^5.3.3",
     "webpack": "^5.2.0",
-    "webpack-bundle-analyzer": "^4.4.0",
-    "webpack-dev-server": "^3.11.0"
+    "webpack-bundle-analyzer": "^4.4.0"
   },
   "jest": {
     "moduleNameMapper": {
