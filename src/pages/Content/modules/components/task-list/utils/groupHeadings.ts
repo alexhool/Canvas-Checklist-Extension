@@ -7,7 +7,7 @@ export type TaskTypeTab =
   | 'Announcements'
   | 'NeedsGrading';
 
-export default function useHeadings(
+export default function groupHeadings(
   currentTab: TaskTypeTab,
   assignments: FinalAssignment[]
 ): Record<string, FinalAssignment[]> {

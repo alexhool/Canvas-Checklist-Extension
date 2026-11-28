@@ -1,7 +1,7 @@
 import { ChartData } from '../../radial-bar-chart';
 
 /* Return done, total, and color values for the selected bar, or all bars if none selected. */
-export default function useSelectChartData(
+export default function selectChartData(
   selectedCourseId: string,
   chartData: ChartData
 ): [number, number, string] {

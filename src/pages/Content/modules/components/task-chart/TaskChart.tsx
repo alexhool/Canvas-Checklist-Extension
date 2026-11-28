@@ -3,8 +3,8 @@ import styled from 'styled-components';
 import RadialBarChart, { ChartData } from '../radial-bar-chart';
 import BeatLoader from '../spinners';
 import { FinalAssignment } from '../../types';
-import useChartData from './hooks/useChartData';
-import useSelectChartData from './hooks/useBar';
+import getChartData from './utils/getChartData';
+import selectChartData from './utils/selectChartData';
 import Confetti from 'react-dom-confetti';
 import { OptionsDefaults } from '../../constants';
 import useCourseStore from '../../hooks/useCourseStore';
@@ -99,7 +99,7 @@ export default function TaskChart({
     // else update assignments
     // in order for everything to re-animate when weeks change, the key has to change at the same time as the data
     if (loading) return;
-    const newData = useChartData(
+    const newData = getChartData(
       assignments,
       courses,
       courseStore,
@@ -111,7 +111,7 @@ export default function TaskChart({
   }, [assignments, courses, courseStore, loading, weekKey]);
 
   const [done, total, color] = useMemo(
-    () => useSelectChartData(selectedCourseId, chartData),
+    () => selectChartData(selectedCourseId, chartData),
     [selectedCourseId, chartData]
   );
 

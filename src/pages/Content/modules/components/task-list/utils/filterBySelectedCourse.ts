@@ -1,7 +1,7 @@
 import { filterCourses } from '../../../plugins/shared/useAssignments';
 import { FinalAssignment } from '../../../types';
 
-export default function useSelectedCourse(
+export default function filterBySelectedCourse(
   selectedCourseId: string,
   assignments: FinalAssignment[]
 ): FinalAssignment[] {
