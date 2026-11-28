@@ -16,8 +16,6 @@ export async function loadSyncState(): Promise<GradescopeIntegrationState> {
 export async function updateCourseTasks(
   courses: string[]
 ): Promise<Record<string, GradescopeTask[]>> {
-  if (courses.length)
-    chrome.storage.sync.set({ GSCOPE_INT_last_sync: new Date().valueOf() });
   const res = await Promise.all(
     courses.map(async (gid) => {
       const tasks = await getCourseTasks(gid);
@@ -118,14 +116,4 @@ export async function unsyncCourse(gid: string) {
     `GSCOPE_INT_tasks_overrides_${gid}`,
   ]);
   setCourseMapping(gid, null);
-}
-
-export async function getLastSync(): Promise<Date | null> {
-  let { GSCOPE_INT_last_sync } = await chrome.storage.sync.get(
-    'GSCOPE_INT_last_sync'
-  );
-  if (GSCOPE_INT_last_sync)
-    GSCOPE_INT_last_sync = new Date(GSCOPE_INT_last_sync);
-  else GSCOPE_INT_last_sync = null;
-  return GSCOPE_INT_last_sync;
 }

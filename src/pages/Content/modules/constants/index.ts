@@ -2,8 +2,6 @@ import { FinalAssignment, Options } from '../types';
 import JSONAssignmentDefaults from './defaults/assignmentDefaults.json';
 import JSONOptionsDefaults from './defaults/optionsDefaults.json';
 
-export const MAX_MARKED_ASSIGNMENTS = 400;
-
 export const AssignmentDefaults = JSONAssignmentDefaults as FinalAssignment;
 export const OptionsDefaults = JSONOptionsDefaults as Options;
 
