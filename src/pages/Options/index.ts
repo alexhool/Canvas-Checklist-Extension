@@ -352,25 +352,26 @@ chrome.storage.sync.get(storedUserOptions, (items) => {
     'weekdays-options',
     'weekday-selected'
   );
-  if (options.start_hour >= 12) {
-    setSelectedDropdownOption(
-      '' + (((options.start_hour - 1) % 12) + 1),
-      'hours-options',
-      'hours-selected'
-    );
-    setSelectedDropdownOption('pm', 'ampm-options', 'ampm-selected');
-  } else {
-    setSelectedDropdownOption(
-      '' + options.start_hour,
-      'hours-options',
-      'hours-selected'
-    );
-    setSelectedDropdownOption('am', 'ampm-options', 'ampm-selected');
-  }
+  // 0 and 12 both show as 12
+  setSelectedDropdownOption(
+    '' + (((options.start_hour + 11) % 12) + 1),
+    'hours-options',
+    'hours-selected'
+  );
+  setSelectedDropdownOption(
+    options.start_hour >= 12 ? 'pm' : 'am',
+    'ampm-options',
+    'ampm-selected'
+  );
   setSelectedDropdownOption(
     (options.start_minutes < 10 ? '0' : '') + options.start_minutes,
     'minutes-options',
     'minutes-selected'
+  );
+  setSelectedDropdownOption(
+    '' + options.default_list_length,
+    'list-length-options',
+    'list-length-selected'
   );
   setBooleanOptions();
   setRollingPeriodEffects();
