@@ -50,6 +50,8 @@ var options = () => {
             },
             {
               loader: 'css-loader',
+              // Bundled fonts load from the extension root
+              options: { url: (url) => !url.startsWith('/fonts/') },
             },
           ],
         },
@@ -121,6 +123,11 @@ var options = () => {
           {
             from: 'src/pages/Content/content.styles.css',
             to: path.join(__dirname, 'build'),
+            force: true,
+          },
+          {
+            from: 'node_modules/@fontsource/lato/files/lato-latin-400-normal.woff2',
+            to: path.join(__dirname, 'build', 'fonts'),
             force: true,
           },
         ],
