@@ -1,7 +1,6 @@
 var webpack = require('webpack'),
   path = require('path'),
   env = require('./utils/env'),
-  { CleanWebpackPlugin } = require('clean-webpack-plugin'),
   CopyWebpackPlugin = require('copy-webpack-plugin'),
   HtmlWebpackPlugin = require('html-webpack-plugin'),
   TerserPlugin = require('terser-webpack-plugin');
@@ -36,6 +35,7 @@ var options = () => {
       path: path.resolve(__dirname, 'build'),
       filename: '[name].bundle.js',
       publicPath: '/',
+      clean: true,
     },
     module: {
       rules: [
@@ -51,7 +51,7 @@ var options = () => {
             {
               loader: 'css-loader',
               // Bundled fonts load from the extension root
-              options: { url: (url) => !url.startsWith('/fonts/') },
+              options: { url: { filter: (url) => !url.startsWith('/fonts/') } },
             },
           ],
         },
@@ -71,9 +71,9 @@ var options = () => {
         },
         {
           test: new RegExp('.(' + fileExtensions.join('|') + ')$'),
-          loader: 'file-loader',
-          options: {
-            name: '[name].[ext]',
+          type: 'asset/resource',
+          generator: {
+            filename: '[name][ext]',
           },
           exclude: /node_modules/,
         },
@@ -92,11 +92,6 @@ var options = () => {
     },
     plugins: [
       new webpack.ProgressPlugin(),
-      // clean the build folder
-      new CleanWebpackPlugin({
-        verbose: true,
-        cleanStaleWebpackAssets: false,
-      }),
       // expose and write the allowed env vars on the compiled bundle
       new webpack.EnvironmentPlugin(['NODE_ENV']),
       new CopyWebpackPlugin({
