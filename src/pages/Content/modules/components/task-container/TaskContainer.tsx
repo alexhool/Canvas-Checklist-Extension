@@ -13,11 +13,9 @@ import { OptionsDefaults } from '../../constants';
 import {
   CourseStoreContext,
   DarkContext,
-  ExperimentsContext,
   LMSContext,
 } from '../../contexts/contexts';
 import { useNewCourseStore } from '../../hooks/useCourseStore';
-import { useExperiments } from '../../hooks/useExperiment';
 import { useNewAssignmentStore } from '../../hooks/useAssignmentStore';
 import { LMSConfig } from '../../types/config';
 
@@ -146,51 +144,47 @@ function TaskContainer({
   // Don't let user switch courses when on a course page
   const chosenCourseId = courseId ? courseId : selectedCourseId;
 
-  const exp = useExperiments();
-
   return (
     <DarkContext.Provider value={options.dark_mode}>
       <LMSContext.Provider value={lms}>
         <CourseStoreContext.Provider value={courseStore}>
-          <ExperimentsContext.Provider value={exp}>
-            <CourseDropdown
-              choices={courseStore.getCourseList(chartCourses)}
+          <CourseDropdown
+            choices={courseStore.getCourseList(chartCourses)}
+            onCoursePage={!!courseId}
+            selectedId={chosenCourseId}
+            setChoice={setSelectedCourseId}
+          />
+          {options.show_rings ? (
+            <TaskChart
+              assignments={chartAssignments}
+              colorOverride={
+                courseId && chartCourses[0] in courseStore.state
+                  ? courseStore.state[chartCourses[0]].color
+                  : undefined
+              }
+              courses={chartCourses}
+              loading={loading}
               onCoursePage={!!courseId}
-              selectedId={chosenCourseId}
-              setChoice={setSelectedCourseId}
-            />
-            {options.show_rings ? (
-              <TaskChart
-                assignments={chartAssignments}
-                colorOverride={
-                  courseId && chartCourses[0] in courseStore.state
-                    ? courseStore.state[chartCourses[0]].color
-                    : undefined
-                }
-                courses={chartCourses}
-                loading={loading}
-                onCoursePage={!!courseId}
-                selectedCourseId={chosenCourseId}
-                setCourse={setSelectedCourseId}
-                showConfetti={options.show_confetti}
-                themeColor={themeColor}
-                weekKey={weekKey}
-              />
-            ) : (
-              <div style={{ height: '10px' }} />
-            )}
-            <TaskList
-              announcements={updatedAnnouncements}
-              assignments={updatedAssignments}
-              createAssignment={createNewAssignment}
-              loading={loading || delayLoad}
-              markAssignment={markAssignmentAs}
               selectedCourseId={chosenCourseId}
+              setCourse={setSelectedCourseId}
               showConfetti={options.show_confetti}
-              showDateHeadings={options.due_date_headings}
+              themeColor={themeColor}
               weekKey={weekKey}
             />
-          </ExperimentsContext.Provider>
+          ) : (
+            <div style={{ height: '10px' }} />
+          )}
+          <TaskList
+            announcements={updatedAnnouncements}
+            assignments={updatedAssignments}
+            createAssignment={createNewAssignment}
+            loading={loading || delayLoad}
+            markAssignment={markAssignmentAs}
+            selectedCourseId={chosenCourseId}
+            showConfetti={options.show_confetti}
+            showDateHeadings={options.due_date_headings}
+            weekKey={weekKey}
+          />
         </CourseStoreContext.Provider>
       </LMSContext.Provider>
     </DarkContext.Provider>

@@ -1,9 +1,4 @@
-import {
-  CanvasLMSEntrypoint,
-  CanvasLMSConfig,
-  InstallSettingsEntrypoint,
-  isInstallSettings,
-} from './modules/plugins/canvas';
+import { CanvasLMSEntrypoint, CanvasLMSConfig } from './modules/plugins/canvas';
 import {
   isGradescope,
   GradescopeEntrypoint,
@@ -32,13 +27,6 @@ if (CanvasLMSConfig.isActive) {
   console.log('Checklist for Canvas: Canvas detected');
 
   CanvasLMSEntrypoint();
-
-  /* 
-  Allow user to modify critical settings directly on the install page
-  */
-  if (isInstallSettings) {
-    InstallSettingsEntrypoint();
-  }
 } else if (isGradescope) {
   console.log('Checklist for Canvas: Gradescope detected');
 

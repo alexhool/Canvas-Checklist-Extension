@@ -46,13 +46,6 @@ var options = (args) => {
     mode: process.env.NODE_ENV || 'development',
     entry: {
       options: path.join(__dirname, 'src', 'pages', 'Options', 'index.ts'),
-      background: path.join(
-        __dirname,
-        'src',
-        'pages',
-        'Background',
-        'index.ts'
-      ),
       contentScript: path.join(
         __dirname,
         'src',
@@ -62,7 +55,7 @@ var options = (args) => {
       ),
     },
     chromeExtensionBoilerplate: {
-      notHotReload: ['background', 'contentScript'],
+      notHotReload: ['contentScript'],
     },
     output: {
       path: path.resolve(__dirname, 'build'),
