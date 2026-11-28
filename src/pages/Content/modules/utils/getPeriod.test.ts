@@ -24,6 +24,17 @@ test('Rolling month period starts today and spans 30 days', () => {
   expect(end).toEqual(new Date(2025, 2, 2, 0, 0, 0));
 });
 
+test('Periods start and end exactly on the chosen hour and minute', () => {
+  jest.useFakeTimers().setSystemTime(new Date(2025, 0, 6, 10, 20, 30, 537));
+  for (const period of ['Day', 'ThreeDay', 'Week', 'Month'] as const) {
+    const { start, end } = getPeriod(period, 1, 15, 0, 0, false);
+    expect(start.getSeconds()).toBe(0);
+    expect(start.getMilliseconds()).toBe(0);
+    expect(end.getSeconds()).toBe(0);
+    expect(end.getMilliseconds()).toBe(0);
+  }
+});
+
 test('Calendar month periods follow calendar months', () => {
   jest.useFakeTimers().setSystemTime(new Date(2025, 0, 31, 10, 0, 0));
   const { start, end } = monthPeriod(1, false);

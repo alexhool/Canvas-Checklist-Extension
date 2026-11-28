@@ -53,7 +53,7 @@ function setDropdown(
       else weekdayDropdown.classList.remove('hidden');
     };
   let iter = Object.keys(keys);
-  if (cmp) iter = iter.sort();
+  if (cmp) iter = iter.sort(cmp);
   iter.forEach((w) => {
     weekdayDropdown?.appendChild(
       createDropdownOption(w, () => {

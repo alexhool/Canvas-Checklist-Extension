@@ -129,11 +129,8 @@ export default function getPeriod(
       break;
   }
 
-  prevPeriodStart.setHours(startHours);
-  prevPeriodStart.setMinutes(startMinutes);
-
-  nextPeriodStart.setHours(startHours);
-  nextPeriodStart.setMinutes(startMinutes);
+  prevPeriodStart.setHours(startHours, startMinutes, 0, 0);
+  nextPeriodStart.setHours(startHours, startMinutes, 0, 0);
 
   return { start: prevPeriodStart, end: nextPeriodStart };
 }
