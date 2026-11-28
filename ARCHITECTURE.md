@@ -83,5 +83,3 @@ Unit tests for individual functions are kept adjacent to the file in a `.unit.te
 
 The `src/pages/Content/modules/tests` directory stores end-to-end integration tests where real and generated test data is fed from a mocked API, ran through the entire content script code, rendered in React through `@testing-library/react`, and verified that no errors occurred.
 
-UI testing is done through `storybook`. Individual components may have a `stories` directory that stores that configuration.
-
