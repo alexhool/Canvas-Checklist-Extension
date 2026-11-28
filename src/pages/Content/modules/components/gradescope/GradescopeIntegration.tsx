@@ -29,13 +29,17 @@ export default function GradescopeIntegration({
     }) => {
       const key = 'GSCOPE_INT_course_id_map';
       if (key in changes) {
-        const isSynced = course in changes[key].newValue;
+        const isSynced =
+          course in (changes[key].newValue as Record<string, string>);
         setSynced(isSynced);
         if (isSynced) updateCourseTasks([course]);
       }
       if (promo) {
         const key = 'GSCOPE_INT_promo';
-        if (key in changes && changes[key].newValue.includes(course))
+        if (
+          key in changes &&
+          (changes[key].newValue as string[]).includes(course)
+        )
           setShowPromo(false);
       }
     };
