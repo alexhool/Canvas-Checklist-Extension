@@ -19,6 +19,15 @@ export const INSTALL_URL = 'https://www.tasksforcanvas.info/getting-started';
 export const EXPERIMENT_CONFIG_URL =
   'https://canvas-task-static.onrender.com/live.json';
 
+export const REPO_URL =
+  'https://github.com/alexhool/Canvas-Checklist-Extension';
+export const SUPPORT_URL = REPO_URL + '/issues';
+
+// First line of a custom task's details
+export const CUSTOM_TASK_HEADER = 'Created using Checklist for Canvas';
+// Custom tasks made by Tasks for Canvas
+export const LEGACY_CUSTOM_TASK_HEADER = 'Created using Tasks for Canvas';
+
 // for platforms that don't have dashboard colors by default
 export const DEFAULT_DASHBOARD_COLORS = [
   '#4989F4',

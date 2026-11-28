@@ -51,8 +51,8 @@ type Props = {
 
 export default function SyncStatus({ synced, onClick }: Props) {
   const text = synced
-    ? 'Synced with Tasks for Canvas'
-    : 'Not Synced with Tasks for Canvas';
+    ? 'Synced with Checklist for Canvas'
+    : 'Not Synced with Checklist for Canvas';
   const icon = synced ? SyncedIcon : NotSyncedIcon;
   return (
     <SyncedDiv onClick={onClick} synced={synced}>

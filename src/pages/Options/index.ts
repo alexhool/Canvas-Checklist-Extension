@@ -1,4 +1,4 @@
-import { OptionsDefaults } from '../Content/modules/constants';
+import { OptionsDefaults, REPO_URL } from '../Content/modules/constants';
 import Options from '../Content/modules/types/options';
 import './index.css';
 
@@ -11,18 +11,10 @@ function applyDefaults(options: Options): Options {
   };
 }
 
-/* Set the logo and title to the extension's web store url */
+/* Points the logo and title links at the repository */
 function setStoreLinks() {
-  // @ts-expect-error: InstallTrigger is only in Firefox
-  const isFirefox = typeof InstallTrigger !== 'undefined';
-  let storeURL =
-    'https://chrome.google.com/webstore/detail/tasks-for-canvas/kabafodfnabokkkddjbnkgbcbmipdlmb';
-  if (isFirefox)
-    storeURL =
-      'https://addons.mozilla.org/en-US/firefox/addon/tasks-for-canvas';
-
   Array.from(document.getElementsByTagName('a')).forEach((elem) => {
-    if (elem.className === 'store-link') elem.href = storeURL;
+    if (elem.className === 'store-link') elem.href = REPO_URL;
   });
 }
 

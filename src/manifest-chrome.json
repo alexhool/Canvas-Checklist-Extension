@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Tasks for Canvas – now supporting Blackboard, D2L Brightspace",
+  "name": "Checklist for Canvas",
   "description": "A better to-do list sidebar for Canvas, Blackboard, and D2L Brightspace.",
   "version": "1.4.0",
   "action": {

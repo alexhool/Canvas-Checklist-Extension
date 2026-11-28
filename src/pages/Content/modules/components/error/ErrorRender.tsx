@@ -1,7 +1,7 @@
 import React from 'react';
 import { FallbackProps } from 'react-error-boundary';
 import styled from 'styled-components';
-import { HOME_WEBSITE } from '../../constants';
+import { SUPPORT_URL } from '../../constants';
 
 const ErrorWrapper = styled.div`
   padding: 10px 0px;
@@ -19,7 +19,7 @@ const SupportLink = styled.a`
 export default function ErrorRender({
   error,
 }: Partial<FallbackProps>): JSX.Element {
-  const failureTitle = 'Tasks for Canvas failed to load.';
+  const failureTitle = 'Checklist for Canvas failed to load.';
   const failureMessage =
     'Sorry about that! If this keeps happening, please submit a support request and include the following error message:';
   const supportText = 'Support Link';
@@ -29,7 +29,7 @@ export default function ErrorRender({
       <br />
       {failureMessage}
       <ErrorDiv>{error.message}</ErrorDiv>
-      <SupportLink href={HOME_WEBSITE + '/support?ref=canvas'} target="_blank">
+      <SupportLink href={SUPPORT_URL} target="_blank">
         {supportText}
       </SupportLink>
     </ErrorWrapper>

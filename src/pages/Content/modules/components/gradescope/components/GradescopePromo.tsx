@@ -42,20 +42,20 @@ type Props = {
 };
 
 export default function GradescopePromo({ onSubmit, onExit }: Props) {
-  const headerText = 'Sync Gradescope with Tasks for Canvas';
+  const headerText = 'Sync Gradescope with Checklist for Canvas';
 
   const bodyText = (
     <>
-      Click <strong>“Sync with Tasks for Canvas”</strong> to automatically add
-      this course’s Gradescope assignments to Tasks for Canvas.{' '}
-      <strong>This must be done separately for each course</strong> you want to
-      sync. Assignments will be updated whenever you visit Gradescope (to submit
-      an assignment, for example).
+      Click <strong>&quot;Sync with Checklist for Canvas&quot;</strong> to
+      automatically add this course&apos;s Gradescope assignments to Checklist
+      for Canvas. <strong>This must be done separately for each course</strong>{' '}
+      you want to sync. Assignments will be updated whenever you visit
+      Gradescope (to submit an assignment, for example).
     </>
   );
 
   const fineText =
-    'This is a feature from the Tasks for Canvas browser extension. Select Disable to opt out for this course. You can disable this feature entirely in the extension settings.';
+    'This is a feature from the Checklist for Canvas browser extension. Select Disable to opt out for this course. You can disable this feature entirely in the extension settings.';
   return (
     <PromoWrapper>
       <HeaderText>
@@ -66,7 +66,7 @@ export default function GradescopePromo({ onSubmit, onExit }: Props) {
       <FineText>{fineText}</FineText>
       <ButtonGroup left>
         <GradescopeButton
-          label="Sync with Tasks for Canvas"
+          label="Sync with Checklist for Canvas"
           mode="primary"
           onClick={onSubmit}
         />{' '}
