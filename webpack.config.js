@@ -121,6 +121,11 @@ var options = () => {
             force: true,
           },
           {
+            from: 'LICENSE',
+            to: path.join(__dirname, 'build'),
+            force: true,
+          },
+          {
             from: 'node_modules/@fontsource/lato/files/lato-latin-400-normal.woff2',
             to: path.join(__dirname, 'build', 'fonts'),
             force: true,
