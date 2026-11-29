@@ -1,29 +1,22 @@
 # Checklist for Canvas
 
-Chrome extension that adds a to-do sidebar with course progress rings to the Canvas dashboard
-
-Fork of [Tasks for Canvas](https://github.com/UseBetterCanvas/canvas-task-extension) by Jeffrey Cheng
+Chrome extension that adds a to-do sidebar with course progress rings to Canvas
 
 ## Install
 
-1. Build it with [Node.js](https://nodejs.org/) 26 or newer:
-
-   ```
-   npm install
-   npm run build
-   ```
-
+1. Download the `.zip` from [Releases](https://github.com/alexhool/Canvas-Checklist-Extension/releases/latest) and unzip it
 2. Turn on Developer mode in `chrome://extensions`
-3. Click Load unpacked and select the `build` folder
+3. Click Load unpacked and select the unzipped folder
 
 ## Setup
 
-1. Reload the Canvas Dashboard
+1. Reload Canvas
 2. Open settings from the sidebar's gear or the extension's popup
 
 ## Notes
 
-- The sidebar shows on the Dashboard in Card View and Recent Activity
+- The sidebar shows on the Dashboard (Card View, Recent Activity and List View) and on course pages
+- A course page only shows that course
 - Ring colors follow the dashboard card colors
 - The chart only shows courses with assignments unless "Only show rings for courses with active assignments" is off
 - Dashboard courses are the starred ones in Courses → All Courses
@@ -35,4 +28,4 @@ Fork of [Tasks for Canvas](https://github.com/UseBetterCanvas/canvas-task-extens
 
 MIT
 
-Built from [Chrome Extension Boilerplate with React 17 and Webpack 5](https://github.com/lxieyang/chrome-extension-boilerplate-react)
+Based on [Tasks for Canvas](https://github.com/UseBetterCanvas/canvas-task-extension) by Jeffrey Cheng

@@ -1,8 +1,6 @@
 {
   "manifest_version": 3,
   "name": "Checklist for Canvas",
-  "description": "A better to-do list sidebar for Canvas.",
-  "version": "1.4.0",
   "action": {
     "default_popup": "popup.html"
   },

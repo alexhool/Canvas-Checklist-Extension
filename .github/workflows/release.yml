@@ -1,0 +1,38 @@
+# Builds the extension and attaches it to a GitHub release
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26.x
+          cache: npm
+
+      - name: Check version
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+
+      - name: Build
+        run: |
+          npm ci
+          npm run build
+          cd build && zip -r "../checklist-for-canvas-$GITHUB_REF_NAME.zip" .
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+          CHANGES=$(git tag -l --format='%(contents:body)' "$GITHUB_REF_NAME")
+          NOTES=$'## Changes\n\n'"$CHANGES"$'\n\n<br>'
+          gh release create "$GITHUB_REF_NAME" "checklist-for-canvas-$GITHUB_REF_NAME.zip" --title "Checklist for Canvas $GITHUB_REF_NAME" --notes "$NOTES" --generate-notes
