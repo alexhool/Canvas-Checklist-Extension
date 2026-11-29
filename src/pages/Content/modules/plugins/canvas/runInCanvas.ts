@@ -21,7 +21,7 @@ function runAppUsingOptions(container: HTMLElement, data: Options) {
     */
   if (!data.sidebar) {
     (document.getElementById('right-side') as HTMLElement).className +=
-      ' hidden-sidebar';
+      ' tfc-hidden-sidebar';
   }
 
   runApp(newContainer, CanvasLMSConfig, data);

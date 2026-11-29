@@ -103,8 +103,14 @@ export default function getPeriod(
   */
   switch (period) {
     case 'Month':
-      prevPeriodStart.setMonth(prevPeriodStart.getMonth() + delta);
-      nextPeriodStart.setMonth(nextPeriodStart.getMonth() + delta);
+      if (rollingPeriod) {
+        // Step by the rolling window so periods stay contiguous
+        prevPeriodStart.setDate(prevPeriodStart.getDate() + 30 * delta);
+        nextPeriodStart.setDate(nextPeriodStart.getDate() + 30 * delta);
+      } else {
+        prevPeriodStart.setMonth(prevPeriodStart.getMonth() + delta);
+        nextPeriodStart.setMonth(nextPeriodStart.getMonth() + delta);
+      }
       break;
     case 'ThreeDay':
       nextPeriodStart = getThreeDayEnd(prevPeriodStart);
@@ -123,11 +129,8 @@ export default function getPeriod(
       break;
   }
 
-  prevPeriodStart.setHours(startHours);
-  prevPeriodStart.setMinutes(startMinutes);
-
-  nextPeriodStart.setHours(startHours);
-  nextPeriodStart.setMinutes(startMinutes);
+  prevPeriodStart.setHours(startHours, startMinutes, 0, 0);
+  nextPeriodStart.setHours(startHours, startMinutes, 0, 0);
 
   return { start: prevPeriodStart, end: nextPeriodStart };
 }
