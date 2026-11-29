@@ -4,15 +4,9 @@ Chrome extension that adds a to-do sidebar with course progress rings to Canvas
 
 ## Install
 
-1. Build it with [Node.js](https://nodejs.org/) 26 or newer:
-
-   ```
-   npm install
-   npm run build
-   ```
-
+1. Download the `.zip` from [Releases](https://github.com/alexhool/Canvas-Checklist-Extension/releases/latest) and unzip it
 2. Turn on Developer mode in `chrome://extensions`
-3. Click Load unpacked and select the `build` folder
+3. Click Load unpacked and select the unzipped folder
 
 ## Setup
 
