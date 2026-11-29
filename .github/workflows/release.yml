@@ -34,5 +34,7 @@ jobs:
         run: |
           git fetch --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
           CHANGES=$(git tag -l --format='%(contents:body)' "$GITHUB_REF_NAME")
-          NOTES=$'## Changes\n\n'"$CHANGES"$'\n\n<br>'
-          gh release create "$GITHUB_REF_NAME" "checklist-for-canvas-$GITHUB_REF_NAME.zip" --title "Checklist for Canvas $GITHUB_REF_NAME" --notes "$NOTES" --generate-notes
+          GENERATED=$(gh api "repos/$GITHUB_REPOSITORY/releases/generate-notes" -f tag_name="$GITHUB_REF_NAME" --jq .body)
+          GENERATED=$(printf '%s\n' "$GENERATED" | cat -s | sed 's/^\*\*Full Changelog\*\*/<br>\n\n&/')
+          NOTES=$'## Changes\n\n'"$CHANGES"$'\n\n'"$GENERATED"
+          gh release create "$GITHUB_REF_NAME" "checklist-for-canvas-$GITHUB_REF_NAME.zip" --title "Checklist for Canvas $GITHUB_REF_NAME" --notes "$NOTES"
