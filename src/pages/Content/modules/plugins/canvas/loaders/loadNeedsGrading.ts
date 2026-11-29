@@ -128,7 +128,7 @@ export async function getAllTodos(): Promise<FinalAssignment[]> {
           a.id in counts ? counts[a.id].needs_grading : a.needs_grading_count,
         total_submissions:
           a.id in counts ? counts[a.id].total : a.needs_grading_count,
-      } as FinalAssignment)
+      }) as FinalAssignment
   );
 }
 

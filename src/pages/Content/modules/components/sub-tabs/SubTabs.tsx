@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
 import { DarkProps } from '../../types/props';
-import { TaskTypeTab } from '../task-list/utils/useHeadings';
+import { TaskTypeTab } from '../task-list/utils/groupHeadings';
 
 const SubtitleDiv = styled.div<DarkProps>`
   border-bottom: 1px solid

@@ -210,22 +210,22 @@ export default function TaskCard({
     !assignment.submitted && complete
       ? 'Unsubmitted'
       : assignment.points_possible
-      ? 'Submitted'
-      : '';
+        ? 'Submitted'
+        : '';
   const dueText = ` ${due_date} at ${due_time}`;
   const gradedAtText = !display_grade
     ? ''
     : assignment.grade === 'Excused'
-    ? ' Excused'
-    : ` ${roundAssignmentScore(assignment.score)}/${
-        assignment.points_possible
-      } points`;
+      ? ' Excused'
+      : ` ${roundAssignmentScore(assignment.score)}/${
+          assignment.points_possible
+        } points`;
 
   const pointsPlural = !assignment.points_possible
     ? ''
     : assignment.points_possible > 1
-    ? 'points'
-    : 'point';
+      ? 'points'
+      : 'point';
   const pointsText = assignment.points_possible
     ? ` \xa0|\xa0 ${assignment.points_possible} ${pointsPlural}`
     : '';

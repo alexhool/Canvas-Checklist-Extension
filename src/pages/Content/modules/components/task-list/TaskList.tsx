@@ -2,8 +2,8 @@ import React, { useContext, useMemo, useState } from 'react';
 import styled from 'styled-components';
 import TaskCard from '../task-card';
 import { FinalAssignment } from '../../types';
-import useHeadings, { TaskTypeTab } from './utils/useHeadings';
-import useSelectedCourse from './utils/useSelectedCourse';
+import groupHeadings, { TaskTypeTab } from './utils/groupHeadings';
+import filterBySelectedCourse from './utils/filterBySelectedCourse';
 import { filterByTab, sortByTab } from './utils/sortBy';
 import cutAssignmentList from './utils/cutList';
 import HeadingGroup from './components/HeadingGroup';
@@ -108,11 +108,11 @@ const processRenderList = (
   showDateHeadings: boolean,
   listLength: number
 ) => {
-  const selected = useSelectedCourse(selectedCourseId, assignments);
+  const selected = filterBySelectedCourse(selectedCourseId, assignments);
   const filtered = filterByTab(tab, selected);
   const sorted = sortByTab(tab, filtered);
   const renderedTasks = cutAssignmentList(!viewingMore, listLength, sorted);
-  const headings = useHeadings(tab, renderedTasks);
+  const headings = groupHeadings(tab, renderedTasks);
   const allRendered = Object.keys(headings).reduce<
     (FinalAssignment | string)[]
   >((prev, curr) => {

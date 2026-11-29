@@ -24,7 +24,7 @@ export function fmtDateSince(date: string): string {
   const DAY = HOUR * 24;
   const WEEK = 7 * DAY;
   const diff = now - announced;
-  let res = [0, ''];
+  let res: (number | string)[];
   if (diff > WEEK) res = [diff / WEEK, 'week'];
   else if (diff > DAY) res = [diff / DAY, 'day'];
   else if (diff > HOUR) res = [diff / HOUR, 'hour'];

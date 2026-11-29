@@ -1,22 +1,9 @@
 var webpack = require('webpack'),
   path = require('path'),
-  fileSystem = require('fs-extra'),
   env = require('./utils/env'),
-  { CleanWebpackPlugin } = require('clean-webpack-plugin'),
-  BundleAnalyzerPlugin =
-    require('webpack-bundle-analyzer').BundleAnalyzerPlugin,
   CopyWebpackPlugin = require('copy-webpack-plugin'),
   HtmlWebpackPlugin = require('html-webpack-plugin'),
   TerserPlugin = require('terser-webpack-plugin');
-
-const ASSET_PATH = process.env.ASSET_PATH || '/';
-
-var alias = {
-  'react-dom': '@hot-loader/react-dom',
-};
-
-// load the secrets
-var secretsPath = path.join(__dirname, 'secrets.' + env.NODE_ENV + '.js');
 
 var fileExtensions = [
   'jpg',
@@ -31,13 +18,9 @@ var fileExtensions = [
   'woff2',
 ];
 
-if (fileSystem.existsSync(secretsPath)) {
-  alias['secrets'] = secretsPath;
-}
-
 var options = () => {
   let opts = {
-    mode: process.env.NODE_ENV || 'development',
+    mode: 'production',
     entry: {
       options: path.join(__dirname, 'src', 'pages', 'Options', 'index.ts'),
       contentScript: path.join(
@@ -48,13 +31,11 @@ var options = () => {
         'index.ts'
       ),
     },
-    chromeExtensionBoilerplate: {
-      notHotReload: ['contentScript'],
-    },
     output: {
       path: path.resolve(__dirname, 'build'),
       filename: '[name].bundle.js',
-      publicPath: ASSET_PATH,
+      publicPath: '/',
+      clean: true,
     },
     module: {
       rules: [
@@ -69,6 +50,8 @@ var options = () => {
             },
             {
               loader: 'css-loader',
+              // Bundled fonts load from the extension root
+              options: { url: { filter: (url) => !url.startsWith('/fonts/') } },
             },
           ],
         },
@@ -88,9 +71,9 @@ var options = () => {
         },
         {
           test: new RegExp('.(' + fileExtensions.join('|') + ')$'),
-          loader: 'file-loader',
-          options: {
-            name: '[name].[ext]',
+          type: 'asset/resource',
+          generator: {
+            filename: '[name][ext]',
           },
           exclude: /node_modules/,
         },
@@ -100,33 +83,15 @@ var options = () => {
           exclude: /node_modules/,
         },
         { test: /\.(ts|tsx)$/, loader: 'ts-loader', exclude: /node_modules/ },
-        {
-          test: /\.(js|jsx)$/,
-          use: [
-            {
-              loader: 'source-map-loader',
-            },
-            {
-              loader: 'babel-loader',
-            },
-          ],
-          exclude: /node_modules/,
-        },
       ],
     },
     resolve: {
-      alias: alias,
       extensions: fileExtensions
         .map((extension) => '.' + extension)
         .concat(['.js', '.jsx', '.ts', '.tsx', '.css']),
     },
     plugins: [
       new webpack.ProgressPlugin(),
-      // clean the build folder
-      new CleanWebpackPlugin({
-        verbose: true,
-        cleanStaleWebpackAssets: false,
-      }),
       // expose and write the allowed env vars on the compiled bundle
       new webpack.EnvironmentPlugin(['NODE_ENV']),
       new CopyWebpackPlugin({
@@ -155,6 +120,11 @@ var options = () => {
             to: path.join(__dirname, 'build'),
             force: true,
           },
+          {
+            from: 'node_modules/@fontsource/lato/files/lato-latin-400-normal.woff2',
+            to: path.join(__dirname, 'build', 'fonts'),
+            force: true,
+          },
         ],
       }),
       new CopyWebpackPlugin({
@@ -181,25 +151,19 @@ var options = () => {
       new webpack.DefinePlugin({
         'process.env.DEMO': JSON.stringify(env.DEMO),
       }),
-      // new BundleAnalyzerPlugin(),
     ],
     infrastructureLogging: {
       level: 'info',
     },
-  };
-
-  if (env.NODE_ENV === 'development') {
-    opts.devtool = 'cheap-module-source-map';
-  } else {
-    opts.optimization = {
+    optimization: {
       minimize: true,
       minimizer: [
         new TerserPlugin({
           extractComments: false,
         }),
       ],
-    };
-  }
+    },
+  };
 
   return opts;
 };

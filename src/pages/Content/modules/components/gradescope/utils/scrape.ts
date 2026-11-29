@@ -57,7 +57,7 @@ async function getCourseTasks(gid: string): Promise<GradescopeTask[]> {
           id = null;
           const _th = r.getElementsByTagName('th')[0];
           if (!_th) name = null;
-          else name = name = _th.textContent;
+          else name = _th.textContent;
         } else {
           id = _a.href.split('/')[6];
           name = _a.textContent;

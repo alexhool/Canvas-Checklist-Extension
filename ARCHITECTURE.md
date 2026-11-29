@@ -73,7 +73,7 @@ This sections talks about the tools used to build and test the extension.
 
 ### Code generation
 
-`utils/build.js`, `utils/webserver.js`, and `webpack.config.js` are used to build the extension and run the hot-reload dev server. These come from the [web extension template](https://github.com/lxieyang/chrome-extension-boilerplate-react) I used.  
+`utils/build.js` and `webpack.config.js` are used to build the extension. These come from the [web extension template](https://github.com/lxieyang/chrome-extension-boilerplate-react) I used.
   
 `env.js` contains global environment variables that can be accessed through `process.env`. `DEMO` can be set to True to show sample data in place of making actual API requests for testing purposes.
 
@@ -82,6 +82,4 @@ This sections talks about the tools used to build and test the extension.
 Unit tests for individual functions are kept adjacent to the file in a `.unit.test.ts` file. Most unit tests are just for data fetching/processing. Unit tests for React components are intentionally left out since individual components are expected to change more frequently.
 
 The `src/pages/Content/modules/tests` directory stores end-to-end integration tests where real and generated test data is fed from a mocked API, ran through the entire content script code, rendered in React through `@testing-library/react`, and verified that no errors occurred.
-
-UI testing is done through `storybook`. Individual components may have a `stories` directory that stores that configuration.
 

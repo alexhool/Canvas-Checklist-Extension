@@ -5,7 +5,7 @@ import { Bar, ChartData } from '../../radial-bar-chart';
 import { ringProgress } from '../utils/ringProgress';
 import sortByPosition from '../utils/sortByPosition';
 
-export default function useChartData(
+export default function getChartData(
   assignments: FinalAssignment[],
   courses: string[],
   courseStore: CourseStoreInterface,

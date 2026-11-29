@@ -1,7 +1,7 @@
 import { FinalAssignment } from '../../../types';
 import assignmentHasGrade from '../../../utils/assignmentHasGrade';
 import assignmentIsDone from '../../../utils/assignmentIsDone';
-import { TaskTypeTab } from './useHeadings';
+import { TaskTypeTab } from './groupHeadings';
 
 function compareISODates(a: string, b: string): number {
   return new Date(a).valueOf() - new Date(b).valueOf();
@@ -60,6 +60,6 @@ export function sortByTab(
   return currentTab === 'Completed'
     ? sortByGraded(assignments)
     : currentTab === 'Announcements'
-    ? sortByRead(assignments)
-    : sortByDate(assignments);
+      ? sortByRead(assignments)
+      : sortByDate(assignments);
 }

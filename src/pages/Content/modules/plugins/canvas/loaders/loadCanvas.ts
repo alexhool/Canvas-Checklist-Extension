@@ -125,8 +125,8 @@ export function convertPlannerAssignments(
       course_id: assignment.plannable.course_id
         ? assignment.plannable.course_id.toString()
         : assignment.course_id
-        ? assignment.course_id.toString()
-        : '0',
+          ? assignment.course_id.toString()
+          : '0',
       name: assignment.plannable.title,
       due_at:
         assignment.plannable.due_at ||

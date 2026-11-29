@@ -6,7 +6,7 @@ Fork of [Tasks for Canvas](https://github.com/UseBetterCanvas/canvas-task-extens
 
 ## Install
 
-1. Build it with [Node.js](https://nodejs.org/) 16 or newer:
+1. Build it with [Node.js](https://nodejs.org/) 26 or newer:
 
    ```
    npm install

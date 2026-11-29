@@ -1,7 +1,7 @@
 import { FinalAssignment } from '../../../types';
 import assignmentHasGrade from '../../../utils/assignmentHasGrade';
 import getDaysLeft from './getDaysLeft';
-import { TaskTypeTab } from './useHeadings';
+import { TaskTypeTab } from './groupHeadings';
 
 function getDueDateHeadingLabel(delta: number): string {
   let label = `${Math.floor(delta / 7)} weeks`;

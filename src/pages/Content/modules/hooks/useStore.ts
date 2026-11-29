@@ -20,12 +20,13 @@ export interface StoreInterface<Type> {
 function makeSpec<Type>(root: string[], value: any) {
   // no error handling is done, assume all entries filled when initialized
   root.push(''); // for the { $set: value } in the reduction
-  const spec = root
-    .reverse()
-    .reduce((spec: Spec<Type, never>, key: string, i: number) => {
+  const spec = root.reverse().reduce(
+    (spec: Spec<Type, never>, key: string, i: number) => {
       if (i == 0) return { $set: value } as Spec<Type, never>;
       return { [key]: spec } as Spec<Type, never>;
-    }, {} as Spec<Type, never>);
+    },
+    {} as Spec<Type, never>
+  );
   return spec;
 }
 // nested state object store for dynamic data

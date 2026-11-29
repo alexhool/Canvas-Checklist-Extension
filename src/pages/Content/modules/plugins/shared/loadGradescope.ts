@@ -31,7 +31,6 @@ function convertToAssignment(
   task: GradescopeTask,
   canvasCourse: string
 ): FinalAssignment {
-  AssignmentDefaults;
   const parsedScore = parseScore(task.status) || null;
   return {
     ...AssignmentDefaults,
