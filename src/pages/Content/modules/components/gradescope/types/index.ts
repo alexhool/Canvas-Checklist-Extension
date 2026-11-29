@@ -1,11 +1,5 @@
 import { AssignmentStatus } from '../../../types/assignment';
 
-export interface GradescopeCourse {
-  gid: string; // gradescope id
-  name: string;
-  course_code: string; // shortname
-}
-
 export interface GradescopeTask {
   id: string;
   gid: string;

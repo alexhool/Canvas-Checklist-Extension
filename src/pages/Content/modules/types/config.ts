@@ -6,7 +6,7 @@ import {
 import Course from './course';
 import Options from './options';
 
-export type SupportedLMS = 'Canvas' | 'Demo';
+export type SupportedLMS = 'Canvas';
 
 // every interface that needs to be implemented for a new LMS
 export interface LMSConfig {
@@ -48,7 +48,6 @@ export interface UseCoursesHookInterface {
   isSuccess: boolean;
 }
 
-// TODO: move in other UI icons (i.e. check button) into this interface
 export type IconSet = {
   assignments: Record<AssignmentType | 'ungraded', JSX.Element>;
 };

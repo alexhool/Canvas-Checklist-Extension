@@ -16,8 +16,6 @@ export async function loadSyncState(): Promise<GradescopeIntegrationState> {
 export async function updateCourseTasks(
   courses: string[]
 ): Promise<Record<string, GradescopeTask[]>> {
-  if (courses.length)
-    chrome.storage.sync.set({ GSCOPE_INT_last_sync: new Date().valueOf() });
   const res = await Promise.all(
     courses.map(async (gid) => {
       const tasks = await getCourseTasks(gid);
@@ -82,9 +80,9 @@ async function getCourseTasks(gid: string): Promise<GradescopeTask[]> {
 }
 
 async function getCanvasCourses(): Promise<Record<string, string>> {
-  const { GSCOPE_INT_canvas_courses } = await chrome.storage.local.get(
-    'GSCOPE_INT_canvas_courses'
-  );
+  const { GSCOPE_INT_canvas_courses } = await chrome.storage.local.get<{
+    GSCOPE_INT_canvas_courses?: Record<string, string>;
+  }>('GSCOPE_INT_canvas_courses');
   return GSCOPE_INT_canvas_courses || {};
 }
 
@@ -93,16 +91,18 @@ async function setCourseTasks(gid: string, tasks: GradescopeTask[]) {
 }
 
 async function setCourseMapping(gid: string, cid: string | null) {
-  const { GSCOPE_INT_course_id_map } = await chrome.storage.sync.get(
-    'GSCOPE_INT_course_id_map'
-  );
+  const { GSCOPE_INT_course_id_map } = await chrome.storage.sync.get<{
+    GSCOPE_INT_course_id_map?: Record<string, string>;
+  }>('GSCOPE_INT_course_id_map');
   const newMap = { ...GSCOPE_INT_course_id_map, [gid]: cid };
   if (!cid) delete newMap[gid]; // cid is null
   chrome.storage.sync.set({ GSCOPE_INT_course_id_map: newMap });
 }
 
 export async function getSyncedCourses(): Promise<Record<string, string>> {
-  const res = await chrome.storage.sync.get('GSCOPE_INT_course_id_map');
+  const res = await chrome.storage.sync.get<{
+    GSCOPE_INT_course_id_map?: Record<string, string>;
+  }>('GSCOPE_INT_course_id_map');
   return res ? res.GSCOPE_INT_course_id_map || {} : {};
 }
 
@@ -118,14 +118,4 @@ export async function unsyncCourse(gid: string) {
     `GSCOPE_INT_tasks_overrides_${gid}`,
   ]);
   setCourseMapping(gid, null);
-}
-
-export async function getLastSync(): Promise<Date | null> {
-  let { GSCOPE_INT_last_sync } = await chrome.storage.sync.get(
-    'GSCOPE_INT_last_sync'
-  );
-  if (GSCOPE_INT_last_sync)
-    GSCOPE_INT_last_sync = new Date(GSCOPE_INT_last_sync);
-  else GSCOPE_INT_last_sync = null;
-  return GSCOPE_INT_last_sync;
 }

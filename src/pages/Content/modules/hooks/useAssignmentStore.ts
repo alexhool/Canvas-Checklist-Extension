@@ -1,7 +1,6 @@
-import { useContext, useState } from 'react';
+import { useState } from 'react';
 import { FinalAssignment } from '../types';
 import { useObjectStore } from './useStore';
-import { AssignmentStoreContext } from '../contexts/contexts';
 import { AssignmentStatus } from '../types/assignment';
 import { LMSConfig } from '../types/config';
 
@@ -79,8 +78,4 @@ export function useNewAssignmentStore(
     getAssignmentList,
     newPage: replaceAll,
   };
-}
-
-export default function useAssignmentStore(): AssignmentStoreInterface {
-  return useContext(AssignmentStoreContext);
 }

@@ -1,6 +1,5 @@
 import React from 'react';
 import { ICON_FILL } from './constants';
-// import { HoverProvider } from './assignment';
 
 interface IconProps {
   size?: string;

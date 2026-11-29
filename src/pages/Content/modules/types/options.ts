@@ -11,7 +11,6 @@ type Options = {
   sidebar: boolean;
   dash_courses: boolean;
   due_date_headings: boolean;
-  show_locked_assignments: boolean;
   show_confetti: boolean;
   theme_color: string;
   dark_mode: boolean;

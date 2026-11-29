@@ -51,7 +51,7 @@ function watchOptionsThemeColor(callback: (id: string, color: string) => void) {
     [key: string]: chrome.storage.StorageChange;
   }) => {
     if ('theme_color' in changes)
-      callback('0', changes['theme_color'].newValue);
+      callback('0', changes['theme_color'].newValue as string);
   };
   chrome.storage.onChanged.addListener(listener);
   return listener;

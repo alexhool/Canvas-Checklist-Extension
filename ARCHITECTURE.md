@@ -33,17 +33,16 @@ All image/icon assets which are copied directly to the build package.
 
 ### `src/pages`
 
-- `src/pages/Background`
 - `src/pages/Content`
 - `src/pages/Options`
 - `src/pages/Popup`
 
 This is where each individual interface of the extension is separated. Each directory is a self-contained module and any Javascript dependencies between them will be duplicated in the final package (i.e. Content and Options each have their own copy of React).
-Accordingly, they should be completely independent, the only thing they can share are any `assets` in `src/assets`. `Background`, `Options`, and `Popup` are pretty straightforward.
+Accordingly, they should be completely independent, the only thing they can share are any `assets` in `src/assets`. `Options` and `Popup` are pretty straightforward.
 
 #### `src/pages/Content`
-##### `src/pages/Content/entry`  
-Contains all code that detects Canvas and injects React into the DOM.
+##### `src/pages/Content/index.ts`
+The content script entry point. It checks whether the page is Canvas or Gradescope and starts the matching plugin.
 ##### `src/pages/Content/modules`
 
 - `src/pages/Content/modules/components`  
@@ -53,9 +52,11 @@ Contains all code that detects Canvas and injects React into the DOM.
 - `src/pages/Content/modules/contexts`  
   React Contexts used.
 - `src/pages/Content/modules/hooks`
-  All data fetching hooks and utilities used in the content script. Also includes unit tests for hooks.
+  React hooks that hold the assignment, course and options state.
 - `src/pages/Content/modules/icons`  
   SVG icons used, stored as React components and JSX snippets.
+- `src/pages/Content/modules/plugins`  
+  Platform code. `canvas` detects Canvas, injects the sidebar and loads data from the Canvas API. `gradescope` adds the sync option to Gradescope course pages. `shared` holds code both use, including loading synced Gradescope tasks into the Canvas sidebar.
 - `src/pages/Content/modules/tests`
   All integration tests and test data for the extension. Read more about testing below.
 - `src/pages/Content/modules/types`  
@@ -75,11 +76,11 @@ This sections talks about the tools used to build and test the extension.
 
 `utils/build.js` and `webpack.config.js` are used to build the extension. These come from the [web extension template](https://github.com/lxieyang/chrome-extension-boilerplate-react) I used.
   
-`env.js` contains global environment variables that can be accessed through `process.env`. `DEMO` can be set to True to show sample data in place of making actual API requests for testing purposes.
+`utils/env.js` holds build-time flags. Setting `DEMO` to true shows sample data in place of making actual API requests, for testing.
 
 ### Testing
 
-Unit tests for individual functions are kept adjacent to the file in a `.unit.test.ts` file. Most unit tests are just for data fetching/processing. Unit tests for React components are intentionally left out since individual components are expected to change more frequently.
+Unit tests for individual functions are kept next to the file they test, in a `.test.ts` or `.unit.test.ts` file. Most unit tests are just for data fetching/processing. Unit tests for React components are intentionally left out since individual components are expected to change more frequently.
 
 The `src/pages/Content/modules/tests` directory stores end-to-end integration tests where real and generated test data is fed from a mocked API, ran through the entire content script code, rendered in React through `@testing-library/react`, and verified that no errors occurred.
 

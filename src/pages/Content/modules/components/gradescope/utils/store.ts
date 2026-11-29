@@ -35,7 +35,8 @@ async function clearAllGradescope() {
 
 export async function getCourseTasks(gid: string): Promise<GradescopeTask[]> {
   const key = `GSCOPE_INT_tasks_${gid}`;
-  const res = await chrome.storage.local.get(key);
+  const res =
+    await chrome.storage.local.get<Record<string, GradescopeTask[]>>(key);
   if (!(key in res)) return [];
   return res[key] || [];
 }
@@ -52,7 +53,10 @@ export async function setGradescopeOverride(
     | AssignmentStatus.UNFINISHED
 ) {
   const key = `GSCOPE_INT_tasks_overrides_${gid}`;
-  const overrides = (await chrome.storage.local.get(key))[key] || [];
+  const overrides =
+    (await chrome.storage.local.get<Record<string, GradescopeOverride[]>>(key))[
+      key
+    ] || [];
   const newOverrides = overrides.filter(
     (o: GradescopeOverride) =>
       o.id !== id || o.gid !== gid || o.name !== name || o.due_date !== due_date
@@ -73,21 +77,28 @@ export async function getGradescopeOverrides(
   gid: string
 ): Promise<GradescopeOverride[]> {
   const key = `GSCOPE_INT_tasks_overrides_${gid}`;
-  const res = await chrome.storage.local.get(key);
+  const res =
+    await chrome.storage.local.get<Record<string, GradescopeOverride[]>>(key);
   if (!(key in res)) return [];
   return res[key] || [];
 }
 
 export async function shouldShowOnetimePromo(gid: string) {
   const seenPromo =
-    (await chrome.storage.sync.get('GSCOPE_INT_promo'))['GSCOPE_INT_promo'] ||
-    [];
+    (
+      await chrome.storage.sync.get<{ GSCOPE_INT_promo?: string[] }>(
+        'GSCOPE_INT_promo'
+      )
+    ).GSCOPE_INT_promo || [];
   return !seenPromo.includes(gid);
 }
 
 export async function viewPromo(gid: string) {
   const seenPromo =
-    (await chrome.storage.sync.get(`GSCOPE_INT_promo`))['GSCOPE_INT_promo'] ||
-    [];
+    (
+      await chrome.storage.sync.get<{ GSCOPE_INT_promo?: string[] }>(
+        'GSCOPE_INT_promo'
+      )
+    ).GSCOPE_INT_promo || [];
   chrome.storage.sync.set({ GSCOPE_INT_promo: seenPromo.concat([gid]) });
 }

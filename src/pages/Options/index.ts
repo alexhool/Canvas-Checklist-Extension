@@ -198,7 +198,6 @@ const booleanOptions: Record<string, string> = {
   'default-sidebar': 'sidebar',
   'active-rings': 'dash_courses',
   'due-date-headings': 'due_date_headings',
-  'show-locked-assignments': 'show_locked_assignments',
   'show-confetti': 'show_confetti',
   'rolling-period': 'rolling_period',
   'custom-theme-color': 'theme_color',
@@ -228,7 +227,6 @@ function setCheckbox(key: string, checked: boolean) {
   else document.getElementById(key)?.classList.remove('checked');
 }
 
-// let selectedColor = '';
 document
   .getElementById('color-choice')
   ?.addEventListener('input', (ev: Event) => {
@@ -252,7 +250,6 @@ function debounce(func: (...args: string[]) => void, timeout = 300) {
 
 const setThemeColor = debounce((color?: string) => {
   const colorChoice = document.getElementById('color-choice');
-  // const check = document.getElementById('custom-theme-color');
   if (color) {
     if (colorChoice) (colorChoice as HTMLInputElement).value = color;
     chrome.storage.sync.set({
@@ -331,7 +328,6 @@ chrome.storage.sync.get(storedUserOptions, (items) => {
   setCheckbox('default-sidebar', !options.sidebar);
   setCheckbox('active-rings', !options.dash_courses);
   setCheckbox('due-date-headings', options.due_date_headings);
-  // setCheckbox('show-locked-assignments', options.show_locked_assignments);
   setCheckbox('show-confetti', options.show_confetti);
   setCheckbox('show-needs-grading', options.show_needs_grading);
   setCheckbox(
