@@ -16,6 +16,11 @@ function getAssignmentURL(course: string, id: string) {
   return `https://www.gradescope.com/courses/${course}/assignments/${id}`;
 }
 
+// Closed rows without a link have no id
+function taskId(task: GradescopeTask) {
+  return task.id || `${task.gid}/${task.name}/${task.due_date}`;
+}
+
 function parseScore(status: string): [number, number] | null {
   try {
     const parts = status.split('/').map((s) => parseFloat(s.trim()));
@@ -35,7 +40,7 @@ function convertToAssignment(
   return {
     ...AssignmentDefaults,
     name: task.name,
-    id: task.id,
+    id: taskId(task),
     plannable_id: task.gid, // placeholder field b/c this is needed to link overrides
     type: AssignmentType.GRADESCOPE,
     html_url: getAssignmentURL(task.gid, task.id),
@@ -65,7 +70,7 @@ async function getCourseTasksAndOverrides(
     .map((task) => {
       const ov = overrides.filter(
         (o) =>
-          o.id === task.id &&
+          o.id === taskId(task) &&
           o.gid === task.gid &&
           o.name === task.name &&
           o.due_date === task.due_date

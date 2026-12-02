@@ -25,7 +25,8 @@ export async function setGradescopeIntegrationStatus(active: boolean) {
 
 async function clearAllGradescope() {
   const synced = await getSyncedCourses();
-  await Promise.all(Object.keys(synced).map(unsyncCourse));
+  // One at a time so map writes don't overlap
+  for (const gid of Object.keys(synced)) await unsyncCourse(gid);
   chrome.storage.sync.remove([
     'GSCOPE_INT_course_id_map',
     'GSCOPE_INT_promo',
@@ -100,5 +101,6 @@ export async function viewPromo(gid: string) {
         'GSCOPE_INT_promo'
       )
     ).GSCOPE_INT_promo || [];
-  chrome.storage.sync.set({ GSCOPE_INT_promo: seenPromo.concat([gid]) });
+  if (!seenPromo.includes(gid))
+    chrome.storage.sync.set({ GSCOPE_INT_promo: seenPromo.concat([gid]) });
 }

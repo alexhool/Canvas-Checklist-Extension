@@ -29,8 +29,10 @@ export default function GradescopeIntegration({
     }) => {
       const key = 'GSCOPE_INT_course_id_map';
       if (key in changes) {
-        const isSynced =
-          course in (changes[key].newValue as Record<string, string>);
+        // Undefined when the key is removed
+        const newMap = changes[key].newValue as
+          Record<string, string> | undefined;
+        const isSynced = !!newMap && course in newMap;
         setSynced(isSynced);
         if (isSynced) updateCourseTasks([course]);
       }
@@ -38,7 +40,7 @@ export default function GradescopeIntegration({
         const key = 'GSCOPE_INT_promo';
         if (
           key in changes &&
-          (changes[key].newValue as string[]).includes(course)
+          (changes[key].newValue as string[] | undefined)?.includes(course)
         )
           setShowPromo(false);
       }

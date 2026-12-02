@@ -96,7 +96,7 @@ async function setCourseMapping(gid: string, cid: string | null) {
   }>('GSCOPE_INT_course_id_map');
   const newMap = { ...GSCOPE_INT_course_id_map, [gid]: cid };
   if (!cid) delete newMap[gid]; // cid is null
-  chrome.storage.sync.set({ GSCOPE_INT_course_id_map: newMap });
+  await chrome.storage.sync.set({ GSCOPE_INT_course_id_map: newMap });
 }
 
 export async function getSyncedCourses(): Promise<Record<string, string>> {
@@ -113,9 +113,9 @@ export async function syncCourse(gid: string, cid: string) {
 
 // in the future, think about unsyncing all assignments from old courses after a time period
 export async function unsyncCourse(gid: string) {
-  chrome.storage.local.remove([
+  await chrome.storage.local.remove([
     `GSCOPE_INT_tasks_${gid}`,
     `GSCOPE_INT_tasks_overrides_${gid}`,
   ]);
-  setCourseMapping(gid, null);
+  await setCourseMapping(gid, null);
 }
