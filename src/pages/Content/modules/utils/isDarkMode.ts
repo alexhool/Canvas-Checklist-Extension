@@ -8,11 +8,11 @@ function parseRGBA(rgba: string): [number, number, number, number] {
   const rgbaNums = rgba
     .substring(pfxLen, rgba.length - 1)
     .split(',')
-    .map((a) => parseInt(a.trim()));
-  const r = rgbaNums[0] || 255;
-  const g = rgbaNums[1] || 255;
-  const b = rgbaNums[2] || 255;
-  const a = rgbaNums[3] || 255;
+    .map((a) => parseFloat(a.trim()));
+  const r = rgbaNums[0] ?? 255;
+  const g = rgbaNums[1] ?? 255;
+  const b = rgbaNums[2] ?? 255;
+  const a = rgbaNums[3] ?? 255;
   return [r, g, b, a];
 }
 
