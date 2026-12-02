@@ -74,6 +74,7 @@ export interface MissingAssignment {
   is_quiz_assignment?: boolean;
   quiz_id?: string | number;
   original_quiz_id?: string | number;
+  discussion_topic?: { id: string | number };
   submission_types?: (
     | 'discussion_topic'
     | 'online_quiz'

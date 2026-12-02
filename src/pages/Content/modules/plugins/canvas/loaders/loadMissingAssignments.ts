@@ -39,6 +39,16 @@ function parseAssignmentType(assignment: MissingAssignment) {
   return AssignmentType.ASSIGNMENT;
 }
 
+// Quizzes and discussions are planned under their own ids
+function parsePlannableId(assignment: MissingAssignment) {
+  const type = parseAssignmentType(assignment);
+  if (type === AssignmentType.QUIZ && assignment.quiz_id)
+    return assignment.quiz_id;
+  if (type === AssignmentType.DISCUSSION && assignment.discussion_topic?.id)
+    return assignment.discussion_topic.id;
+  return assignment.id;
+}
+
 const MissingAssignmentDefaults: MissingAssignment = {
   html_url: '',
   planner_override: null,
@@ -66,7 +76,7 @@ function convertMissingAssignments(
       plannable_id: (assignment.planner_override &&
       assignment.planner_override.plannable_id
         ? assignment.planner_override.plannable_id
-        : assignment.id
+        : parsePlannableId(assignment)
       ).toString(), // just in case it changes in the future
       override_id: assignment.planner_override?.id.toString(),
       course_id: assignment.course_id?.toString(), // must be present
