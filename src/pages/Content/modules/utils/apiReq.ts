@@ -25,18 +25,18 @@ export default async function apiReq(
   if (method === 'put') {
     return await axios.put(url + '/' + id, body, {
       ...headers,
-      transformResponse: [(data) => JSONBigInt.parse(data)],
+      transformResponse: [(data) => (data ? JSONBigInt.parse(data) : data)],
     });
   } else if (method === 'post') {
     return await axios.post(url, body, {
       ...headers,
-      transformResponse: [(data) => JSONBigInt.parse(data)],
+      transformResponse: [(data) => (data ? JSONBigInt.parse(data) : data)],
     });
   } else {
     return await axios.delete(url, {
       ...headers,
       data: JSON.parse(body),
-      transformResponse: [(data) => JSONBigInt.parse(data)],
+      transformResponse: [(data) => (data ? JSONBigInt.parse(data) : data)],
     });
   }
 }
