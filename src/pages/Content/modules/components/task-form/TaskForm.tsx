@@ -107,7 +107,6 @@ export default function TaskForm({
     setSelectedDate(date);
   }
 
-  // const coursePage = onCoursePage();
   const [selectedCourseId, setSelectedCourseId] = useState(
     selectedCourse || ''
   );
@@ -116,15 +115,17 @@ export default function TaskForm({
     setErrorMessage('');
     const recurringAssignments = [];
     const RECUR_DELTA = 7; // num days to recur
+    let failed = false;
     for (let i = 0; i < recurrences; i++) {
       const assignment: FinalAssignment = {
         ...AssignmentDefaults,
       } as FinalAssignment;
       assignment.name = title;
       const dueDate = new Date(
-        (selectedDate ? selectedDate?.valueOf() : new Date().valueOf()) +
-          i * (RECUR_DELTA * 24 * 60 * 60 * 1000)
+        selectedDate ? selectedDate.valueOf() : new Date().valueOf()
       );
+      // Calendar days keep the date across DST changes
+      dueDate.setDate(dueDate.getDate() + i * RECUR_DELTA);
       dueDate.setHours(parseInt(selectedTime) / 60);
       dueDate.setMinutes(parseInt(selectedTime) % 60);
       dueDate.setSeconds(0);
@@ -150,6 +151,8 @@ export default function TaskForm({
         setErrorMessage(
           'An error occurred. Make sure you have cookies enabled.'
         );
+        failed = true;
+        break;
       } else {
         assignment.id =
           res && !!res.id ? res.id.toString() : assignment.id.toString();
@@ -158,8 +161,10 @@ export default function TaskForm({
       recurringAssignments.push(assignment);
     }
 
-    if (onSubmit) onSubmit(recurringAssignments);
-    close();
+    // An empty list would clear the store
+    if (onSubmit && recurringAssignments.length) onSubmit(recurringAssignments);
+    // Stay open so the error shows
+    if (!failed) close();
   }
 
   const darkMode = !!options?.dark_mode;
