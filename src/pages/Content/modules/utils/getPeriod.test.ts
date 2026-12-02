@@ -41,3 +41,19 @@ test('Calendar month periods follow calendar months', () => {
   expect(start).toEqual(new Date(2025, 1, 1, 0, 0, 0));
   expect(end).toEqual(new Date(2025, 2, 1, 0, 0, 0));
 });
+
+test('Before the start time the previous week is current', () => {
+  jest.useFakeTimers().setSystemTime(new Date(2025, 0, 6, 10, 0, 0));
+  const { start, end } = getPeriod('Week', 1, 15, 0, 0, false);
+  expect(start).toEqual(new Date(2024, 11, 30, 15, 0, 0));
+  expect(end).toEqual(new Date(2025, 0, 6, 15, 0, 0));
+  const next = getPeriod('Week', 1, 15, 0, 1, false);
+  expect(next.start).toEqual(end);
+});
+
+test('Rolling periods start at midnight', () => {
+  jest.useFakeTimers().setSystemTime(new Date(2025, 0, 6, 10, 0, 0));
+  const { start, end } = getPeriod('Day', 1, 15, 0, 0, true);
+  expect(start).toEqual(new Date(2025, 0, 6, 0, 0, 0));
+  expect(end).toEqual(new Date(2025, 0, 7, 0, 0, 0));
+});

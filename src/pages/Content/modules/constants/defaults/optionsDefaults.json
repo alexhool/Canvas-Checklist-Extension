@@ -2,7 +2,7 @@
   "color_tabs": false,
   "rolling_period": false,
   "start_date": 1,
-  "start_hour": 15,
+  "start_hour": 0,
   "start_minutes": 0,
   "period": "Week",
   "sidebar": false,

@@ -67,7 +67,7 @@ export function getMonthEnd(startDate?: Date): Date {
   return d;
 }
 
-export default function getPeriod(
+function periodBounds(
   period: Period,
   startDate: number,
   startHours: number,
@@ -129,8 +129,39 @@ export default function getPeriod(
       break;
   }
 
-  prevPeriodStart.setHours(startHours, startMinutes, 0, 0);
-  nextPeriodStart.setHours(startHours, startMinutes, 0, 0);
+  // Rolling periods start at midnight
+  const hours = rollingPeriod ? 0 : startHours;
+  const minutes = rollingPeriod ? 0 : startMinutes;
+  prevPeriodStart.setHours(hours, minutes, 0, 0);
+  nextPeriodStart.setHours(hours, minutes, 0, 0);
 
   return { start: prevPeriodStart, end: nextPeriodStart };
+}
+
+export default function getPeriod(
+  period: Period,
+  startDate: number,
+  startHours: number,
+  startMinutes: number,
+  delta: number,
+  rollingPeriod?: boolean
+): { start: Date; end: Date } {
+  const current = periodBounds(
+    period,
+    startDate,
+    startHours,
+    startMinutes,
+    0,
+    rollingPeriod
+  );
+  // Current period hasn't started yet
+  const shift = current.start > new Date() ? -1 : 0;
+  return periodBounds(
+    period,
+    startDate,
+    startHours,
+    startMinutes,
+    delta + shift,
+    rollingPeriod
+  );
 }
