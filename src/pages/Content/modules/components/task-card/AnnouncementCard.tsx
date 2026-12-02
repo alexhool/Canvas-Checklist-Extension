@@ -31,7 +31,8 @@ export default function AnnouncementCard({
   transitionState,
 }: TaskProps): JSX.Element {
   const lms = useContext(LMSContext);
-  if (complete) color = color + '99';
+  // Faded when read
+  if (complete) color = `color-mix(in srgb, ${color} 60%, transparent)`;
   const posted_ago = fmtDateSince(assignment.due_at);
   function onClick(e: React.MouseEvent<HTMLInputElement>) {
     e.preventDefault();
