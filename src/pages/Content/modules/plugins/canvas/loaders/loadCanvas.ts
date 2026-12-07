@@ -254,9 +254,13 @@ export async function loadCanvas(
     loadGradescopeAssignments(startDate, endDate, options),
   ]);
   // remove duplicates between gradescope/canvas
-  res[3] = res[3].filter(
-    (a) => res[2].filter((b) => isDuplicateAssignment(a, b)).length === 0
-  );
+  const canvasAssignments = res[1].concat(res[2]);
+  res[3] = res[3].filter((a) => {
+    const match = canvasAssignments.find((b) => isDuplicateAssignment(a, b));
+    // Keep Gradescope submissions on the Canvas card
+    if (match && a.submitted) match.submitted = true;
+    return !match;
+  });
   // merge all lists of assignments together
   return Array.prototype.concat(...res);
 }

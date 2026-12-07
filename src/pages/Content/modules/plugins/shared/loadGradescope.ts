@@ -118,12 +118,25 @@ async function processAssignments(
   return ret;
 }
 
+// Numbers in a name, like the 4 in Lab 4
+function nameNumbers(name: string) {
+  return (name.match(/\d+/g) || []).map(Number).join(',');
+}
+
+// Leading zeros dropped, so Lab 04 reads as Lab 4
+function normalizeName(name: string) {
+  return name.replace(/\d+/g, (digits) => digits.replace(/^0+(?=\d)/, ''));
+}
+
 // check if a Gradescope assignment is already listed in Canvas
 export function isDuplicateAssignment(a: FinalAssignment, b: FinalAssignment) {
   return (
     a.course_id === b.course_id &&
-    new Date(a.due_at).valueOf() === new Date(b.due_at).valueOf() &&
-    compareTwoStrings(a.name, b.name) >= 0.9
+    // Within an hour either way
+    Math.abs(new Date(a.due_at).valueOf() - new Date(b.due_at).valueOf()) <=
+      60 * 60 * 1000 &&
+    nameNumbers(a.name) === nameNumbers(b.name) &&
+    compareTwoStrings(normalizeName(a.name), normalizeName(b.name)) >= 0.8
   );
 }
 
